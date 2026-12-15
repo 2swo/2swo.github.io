@@ -1,83 +1,52 @@
-<!-- markdownlint-disable-next-line -->
-<div align="center">
+# 2swo의 개발일지
 
-  <!-- markdownlint-disable-next-line -->
-  # Chirpy Jekyll Theme
+백엔드와 인프라를 다루며 부딪힌 문제와 그 해결 과정을 기록하는 기술 블로그입니다.
 
-  A minimal, responsive, and feature-rich Jekyll theme for technical writing.
+> <https://2swo.github.io>
 
-  [![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy?color=brightgreen)][gem]&nbsp;
-  [![CI](https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml/badge.svg?branch=master&event=push)][ci]&nbsp;
-  [![Codacy Badge](https://app.codacy.com/project/badge/Grade/4e556876a3c54d5e8f2d2857c4f43894)][codacy]&nbsp;
-  [![GitHub license](https://img.shields.io/github/license/cotes2020/jekyll-theme-chirpy.svg)][license]&nbsp;
-  [![996.icu](https://img.shields.io/badge/link-996.icu-%23FF4D5B.svg)](https://996.icu)
+## 무엇을 쓰나
 
-  [**Live Demo** →][demo]
+개념 정리글보다 **실제로 겪은 문제**를 씁니다. 원인을 찾는 데 오래 걸렸던 것, 처음 택했다가
+되돌린 선택, 그리고 각 선택이 치른 대가를 같이 적습니다.
 
-  [![Devices Mockup](https://chirpy-img.netlify.app/commons/devices-mockup.png)][demo]
+| 분류 | 다루는 것 |
+|---|---|
+| `Infra` | Nginx, Docker, 배포 파이프라인, TLS·인증서, 리눅스 서버 |
+| `Backend` | Spring Boot, 인증·인가, 데이터베이스, API 설계 |
+| `Frontend` | React, 상태 관리 |
+| `Architecture` | 레거시 이관, 구조 설계, 기술 선택의 근거 |
 
-</div>
+## 로컬에서 실행
 
-## Features
+```bash
+bundle install
+bundle exec jekyll serve      # http://127.0.0.1:4000
+```
 
-- Dark / Light Theme Mode
-- Localized UI language
-- Pinned Posts on Home Page
-- Hierarchical Categories
-- Trending Tags
-- Table of Contents
-- Last Modified Date
-- Syntax Highlighting
-- Mathematical Expressions
-- Mermaid Diagrams & Flowcharts
-- Dark / Light Mode Images
-- Embed Videos
-- Disqus / Giscus / Utterances Comments
-- Built-in Search
-- Atom Feeds
-- PWA
-- Google Analytics / GoatCounter
-- SEO & Performance Optimization
+## 글 추가
 
-## Documentation
+`_posts/YYYY-MM-DD-slug.md` 로 만듭니다.
 
-To learn how to use, develop, and upgrade the project, please refer to the [Wiki][wiki].
+```yaml
+---
+title: 제목
+date: 2026-12-22 21:00:00 +09:00
+categories: [Infra, Nginx]     # 상위, 하위 2단계
+tags: [nginx, tls, deploy]     # 소문자, 기존 태그 재사용
+description: 검색 결과와 공유 카드에 쓰이는 한두 문장.
+mermaid: true                  # 다이어그램을 쓸 때만
+pin: true                      # 상단 고정할 때만
+---
+```
 
-## Contributing
+- 미래 날짜는 빌드에서 제외됩니다
+- 카테고리는 2단계까지만 씁니다. 새 분류를 만들기 전에 기존 것으로 되는지 먼저 봅니다
+- 태그는 기존 목록에서 고릅니다. 한 번만 쓸 태그는 만들지 않습니다
 
-Contributions (_pull requests_, _issues_, and _discussions_) are what make the open-source community such an amazing place
-to learn, inspire, and create. Any contributions you make are greatly appreciated.
-For details, see the "[Contributing Guidelines][contribute-guide]".
+## 빌드 / 배포
 
-## Credits
+`main` 에 푸시하면 GitHub Actions 가 빌드하고 `html-proofer` 로 링크를 검사한 뒤 배포합니다.
 
-### Contributors
+## 테마
 
-Thanks to [all the contributors][contributors] involved in the development of the project!
-
-[![all-contributors](https://contrib.rocks/image?repo=cotes2020/jekyll-theme-chirpy&columns=16)][contributors]
-<sub> —— Made with [contrib.rocks](https://contrib.rocks)</sub>
-
-### Third-Party Assets
-
-This project is built on the [Jekyll][jekyllrb] ecosystem and some [great libraries][lib], and is developed using [VS Code][vscode] as well as tools provided by [JetBrains][jetbrains] under a non-commercial open-source software license.
-
-The avatar and favicon for the project's website are from [ClipartMAX][clipartmax].
-
-## License
-
-This project is published under [MIT License][license].
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[ci]: https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml?query=event%3Apush+branch%3Amaster
-[codacy]: https://app.codacy.com/gh/cotes2020/jekyll-theme-chirpy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade
-[license]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/LICENSE
-[jekyllrb]: https://jekyllrb.com/
-[clipartmax]: https://www.clipartmax.com/middle/m2i8b1m2K9Z5m2K9_ant-clipart-childrens-ant-cute/
-[demo]: https://cotes2020.github.io/chirpy-demo/
-[wiki]: https://github.com/cotes2020/jekyll-theme-chirpy/wiki
-[contribute-guide]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/docs/CONTRIBUTING.md
-[contributors]: https://github.com/cotes2020/jekyll-theme-chirpy/graphs/contributors
-[lib]: https://github.com/cotes2020/chirpy-static-assets
-[vscode]: https://code.visualstudio.com/
-[jetbrains]: https://www.jetbrains.com/?from=jekyll-theme-chirpy
+[Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) (MIT) 를 포크해 사용합니다.

@@ -19,11 +19,12 @@ title: 2swo의 개발일지 # 메인 타이틀
 tagline: Developer 2swo # 서브 타이틀로 표시됩니다.
 
 description: >- # seo 메타 및 atom 피드에서 사용됩니다.
-  백엔드를 공부하면서 알게 된 것들을 정리하는 기술블로그입니다.
+  백엔드와 인프라를 다루며 부딪힌 문제와 그 해결 과정을 기록하는 기술 블로그입니다.
+  Spring Boot · React · Docker · Nginx 중심으로 씁니다.
 
 # 사이트의 프로토콜 및 호스트명을 입력하십시오.
 # 예: 'https://username.github.io', '/'로 끝나지 않음에 유의하십시오.
-url: ""
+url: "https://2swo.github.io"
 
 github:
   username: 2swo # GitHub 사용자 이름으로 변경하십시오.
@@ -74,7 +75,9 @@ pageviews:
 #     light  - 밝은 색상 테마 사용
 #     dark   - 어두운 색상 테마 사용
 #
-theme_mode: [dark]
+# 비워두면 시스템 설정을 따르고, 사이드바에 라이트/다크 토글이 표시된다.
+# dark 로 두면 시스템 설정과 무관하게 다크로 시작하되 토글은 그대로 남는다.
+theme_mode: dark
 
 # 이미지의 CDN 엔드포인트.
 # 한 번 할당되면 모든 이미지(사이트 아바타 및 게시물 이미지) 경로 시작 부분에 CDN URL이 추가됩니다.
@@ -82,11 +85,15 @@ theme_mode: [dark]
 # 예: 'https://cdn.com'
 # img_cdn: "https://chirpy-img.netlify.app"
 
-# 사이드바의 아바타, 로컬 또는 CORS 리소스를 지원합니다.
-avatar: "https://menbosha-s3.s3.ap-northeast-2.amazonaws.com/UserImages/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA+2024-03-11+%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE+4.13.49.png"
+# 사이드바의 아바타. 비워두면 아바타 자리를 통째로 비웁니다.
+# 예전에는 지난 프로젝트의 S3 버킷을 가리켰는데, 그 프로젝트와 무관해져서 뺐습니다.
+# 다시 넣으려면 이미지를 assets/img/ 에 두고 그 경로를 적으면 됩니다.
+avatar:
 
 # SEO `og:image` 메타 태그에서 사용되는 사이트 전체의 소셜 미리보기 이미지 URL.
 # front matter에서 사용자 정의 `page.image`로 재정의할 수 있습니다.
+# 링크 공유 카드에 쓸 전용 이미지. 비워두면 카드에 제목과 설명만 뜬다.
+# 값을 넣으면 _includes/head.html 의 og:image 분기가 동작한다.
 social_preview_image: # 문자열, 로컬 또는 CORS 리소스
 
 # 전역적인 TOC 스위치.
@@ -94,14 +101,17 @@ toc: true
 
 comments:
   # 게시물 댓글 시스템의 전역 스위치. 비워두면 비활성화됩니다.
-  provider: # [disqus | utterances | giscus]
+  # utterances 는 GitHub 이슈를 댓글 저장소로 쓴다. 저장소에 utterances 앱 설치가 선행되어야 한다.
+  #   › https://github.com/apps/utterances
+  # Discussions 기반으로 쓰려면 provider 를 giscus 로 바꾸고 아래 giscus 항목을 채운다.
+  provider: utterances # [disqus | utterances | giscus]
   # 제공자 옵션은 다음과 같습니다:
   disqus:
     shortname: # Disqus shortname을 입력하십시오. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname
   # utterances 설정 › https://utteranc.es/
   utterances:
-    repo: # <gh-username>/<repo>
-    issue_term: # < url | pathname | title | ...>
+    repo: 2swo/2swo.github.io # <gh-username>/<repo>
+    issue_term: pathname # < url | pathname | title | ...>
   # Giscus 옵션 › https://giscus.app
   giscus:
     repo: # <gh-username>/<repo>
