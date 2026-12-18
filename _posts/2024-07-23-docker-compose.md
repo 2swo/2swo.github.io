@@ -1,13 +1,10 @@
 ---
 title: Docker-compose란?
 date: 2024-07-23 02:54:00 +09:00
-categories: [docker,docker-compose]
-tags:
-  [
-    docker,
-    docker-compose,
-  ]
+categories: [Infra, Docker]
+tags: [docker, docker-compose]
 ---
+
 목차
 - [docker-compose란?](#docker-compose란)
   - [docker-compose의 기본 개념](#docker-compose의-기본-개념)
