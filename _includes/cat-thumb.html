@@ -1,0 +1,12 @@
+{% comment %}
+  홈 목록에서 대표 이미지가 없는 글에 붙는 카테고리 블록.
+  약자와 색은 _data/cat_style.yml 에서 가져옵니다.
+  카테고리는 바로 아래 post-meta 에 글로도 나오므로 스크린리더에서는 숨깁니다.
+{% endcomment %}
+{%- assign c1 = include.post.categories[0] -%}
+{%- assign c2 = include.post.categories[1] -%}
+{%- assign cs = site.data.cat_style[c1] | default: site.data.cat_style.default -%}
+<div class="cat-thumb cat-thumb--{{ cs.color }}" aria-hidden="true">
+  <span class="cat-thumb__abbr">{{ cs.abbr }}</span>
+  {%- if c2 %}<span class="cat-thumb__sub">{{ c2 }}</span>{% endif -%}
+</div>

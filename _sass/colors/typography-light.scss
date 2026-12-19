@@ -67,8 +67,7 @@
   --btn-share-hover-color: #0d6efd;
   --card-bg: white;
   --card-hovor-bg: #e2e2e2;
-  --card-shadow: rgb(104, 104, 104, 0.05) 0 2px 6px 0,
-    rgba(211, 209, 209, 0.15) 0 0 0 1px;
+  --card-shadow: rgb(104, 104, 104, 0.06) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 0 0 1px;
   --footnote-target-bg: lightcyan;
   --tb-odd-bg: #fbfcfd;
   --tb-border-color: #eaeaea;
@@ -91,6 +90,25 @@
   --tag-shadow: var(--btn-border-color);
   --tag-hover: rgb(222, 226, 230);
   --search-tag-bg: #f8f9fa;
+  /* Category thumbnails (home list) */
+  --cat-cyan-bg: #e0f6fa;
+  --cat-cyan-fg: #0b6b7d;
+  --cat-cyan-sub: #2d8294;
+  --cat-green-bg: #e2f7e9;
+  --cat-green-fg: #146b35;
+  --cat-green-sub: #2f7f4c;
+  --cat-violet-bg: #ece7fb;
+  --cat-violet-fg: #4c35a8;
+  --cat-violet-sub: #5f49b8;
+  --cat-amber-bg: #fdeedd;
+  --cat-amber-fg: #8a4e12;
+  --cat-amber-sub: #9c5f22;
+  --cat-rose-bg: #fde8f1;
+  --cat-rose-fg: #9b2a5e;
+  --cat-rose-sub: #ad3c70;
+  --cat-slate-bg: #ececed;
+  --cat-slate-fg: #44444c;
+  --cat-slate-sub: #5a5a62;
 
   [class^='prompt-'] {
     --link-underline-color: rgb(219, 216, 216);

@@ -4,3 +4,146 @@
 @import 'main';
 
 /* append your custom style below */
+
+/* ==========================================================================
+   홈 목록 카테고리 썸네일 블록
+   대표 이미지가 없는 글에 카테고리 색 블록을 붙인다.
+   약자와 색 이름은 _data/cat_style.yml, 색값은 _sass/colors/typography-*.scss
+   ========================================================================== */
+
+#post-list {
+  .cat-thumb-row {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .cat-thumb-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .cat-thumb {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-top: 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--cat-bg);
+    user-select: none;
+
+    &__abbr {
+      color: var(--cat-fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    &__sub {
+      display: none;
+      color: var(--cat-sub);
+      font-size: 0.55rem;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    &--cyan {
+      --cat-bg: var(--cat-cyan-bg);
+      --cat-fg: var(--cat-cyan-fg);
+      --cat-sub: var(--cat-cyan-sub);
+    }
+
+    &--green {
+      --cat-bg: var(--cat-green-bg);
+      --cat-fg: var(--cat-green-fg);
+      --cat-sub: var(--cat-green-sub);
+    }
+
+    &--violet {
+      --cat-bg: var(--cat-violet-bg);
+      --cat-fg: var(--cat-violet-fg);
+      --cat-sub: var(--cat-violet-sub);
+    }
+
+    &--amber {
+      --cat-bg: var(--cat-amber-bg);
+      --cat-fg: var(--cat-amber-fg);
+      --cat-sub: var(--cat-amber-sub);
+    }
+
+    &--rose {
+      --cat-bg: var(--cat-rose-bg);
+      --cat-fg: var(--cat-rose-fg);
+      --cat-sub: var(--cat-rose-sub);
+    }
+
+    &--slate {
+      --cat-bg: var(--cat-slate-bg);
+      --cat-fg: var(--cat-slate-fg);
+      --cat-sub: var(--cat-slate-sub);
+    }
+  }
+}
+
+/* 태블릿 이상에서는 블록을 키우고 하위 카테고리까지 보여준다 */
+@media all and (min-width: 768px) {
+  #post-list {
+    .cat-thumb-row {
+      gap: 1.15rem;
+    }
+
+    .cat-thumb {
+      width: 4.6rem;
+      height: 4.6rem;
+      margin-top: 0.35rem;
+
+      &__abbr {
+        font-size: 1.2rem;
+      }
+
+      &__sub {
+        display: block;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   아카이브 날짜 열
+   월을 "12월" 로 찍고 (월 -> 일 순서, 한국어 읽는 순서) 월이 바뀔 때만
+   보여준다. 감추는 줄도 빈 span 으로 자리를 지키므로 열이 어긋나지 않는다.
+   타임라인 선(77px)과 점(71px)은 절대 위치라, 날짜 열 너비를 바꾸면
+   제목 시작 위치를 맞춰줘야 한다.
+   ========================================================================== */
+
+#archives {
+  .date {
+    /* 원본의 좌측 오프셋. 이게 없으면 날짜가 타임라인 선 위로 올라탄다 */
+    right: 0.5rem;
+
+    &.month {
+      width: 2.5rem;
+      text-align: right;
+    }
+
+    &.day {
+      width: 1.4rem;
+      margin-left: 0.3rem;
+      text-align: right;
+    }
+  }
+
+  /* 날짜 열(약 67px) + 이 여백 = 제목 시작 위치. 선 77px, 점 71~79px 뒤로 보낸다 */
+  a {
+    margin-left: 1.25rem;
+  }
+}

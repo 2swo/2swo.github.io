@@ -1,0 +1,21 @@
+# 홈 목록 카테고리 썸네일 블록의 약자와 색.
+# 여기에 없는 카테고리는 아래 default 를 따릅니다.
+# color 값은 assets/css/jekyll-theme-chirpy.scss 의 .cat-thumb--<color> 와 짝입니다.
+Infra:
+  abbr: INF
+  color: cyan
+Backend:
+  abbr: BE
+  color: green
+Frontend:
+  abbr: FE
+  color: violet
+Architecture:
+  abbr: ARC
+  color: amber
+Release:
+  abbr: REL
+  color: rose
+default:
+  abbr: DEV
+  color: slate

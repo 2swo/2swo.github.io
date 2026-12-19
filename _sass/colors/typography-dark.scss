@@ -6,19 +6,19 @@
   /* Framework color */
   --main-bg: rgb(27, 27, 30);
   --mask-bg: rgb(68, 69, 70);
-  --main-border-color: rgb(44, 45, 45);
+  --main-border-color: #32323a;
 
   /* Common color */
-  --text-color: rgb(175, 176, 177);
+  --text-color: #a8a9ad;
   --text-muted-color: #868686;
   --text-muted-hightlight-color: #aeaeae;
-  --heading-color: #cccccc;
+  --heading-color: #e4e4e7;
   --label-color: #a7a7a7;
   --blockquote-border-color: rgb(66, 66, 66);
   --blockquote-text-color: #868686;
   --link-color: rgb(138, 180, 248);
   --link-underline-color: rgb(82, 108, 150);
-  --button-bg: #1e1e1e;
+  --button-bg: #24242a;
   --btn-border-color: #2e2f31;
   --btn-backtotop-color: var(--text-color);
   --btn-backtotop-border-color: #212122;
@@ -35,9 +35,9 @@
   );
 
   /* Sidebar */
-  --site-title-color: #717070;
+  --site-title-color: #d4d4d8;
   --site-subtitle-color: #868686;
-  --sidebar-bg: #1e1e1e;
+  --sidebar-bg: #161619;
   --sidebar-border-color: #292929;
   --sidebar-muted-color: #868686;
   --sidebar-active-color: rgb(255, 255, 255, 0.95);
@@ -54,7 +54,7 @@
   --input-focus-border-color: rgb(112, 114, 115);
 
   /* Home page */
-  --post-list-text-color: rgb(175, 176, 177);
+  --post-list-text-color: #a8a9ad;
   --btn-patinator-text-color: var(--text-color);
   --btn-paginator-hover-color: #2e2e2e;
 
@@ -67,10 +67,9 @@
   --footnote-target-bg: rgb(63, 81, 181);
   --btn-share-color: #6c757d;
   --btn-share-hover-color: #bfc1ca;
-  --card-bg: #1e1e1e;
+  --card-bg: #24242a;
   --card-hovor-bg: #464d51;
-  --card-shadow: rgb(21, 21, 21, 0.72) 0 6px 18px 0,
-    rgb(137, 135, 135, 0.24) 0 0 0 1px;
+  --card-shadow: rgb(12, 12, 14, 0.5) 0 4px 14px 0, #32323a 0 0 0 1px;
   --kbd-wrap-color: #6a6a6a;
   --kbd-text-color: #d3d3d3;
   --kbd-bg-color: #242424;
@@ -99,6 +98,25 @@
   --timeline-node-bg: rgb(150, 152, 156);
   --timeline-color: rgb(63, 65, 68);
   --timeline-year-dot-color: var(--timeline-color);
+  /* Category thumbnails (home list) */
+  --cat-cyan-bg: #113a42;
+  --cat-cyan-fg: #5fe3f7;
+  --cat-cyan-sub: #9ed4e0;
+  --cat-green-bg: #11381f;
+  --cat-green-fg: #6fe79c;
+  --cat-green-sub: #a3dcb8;
+  --cat-violet-bg: #2e2552;
+  --cat-violet-fg: #c4b1ff;
+  --cat-violet-sub: #d6ccff;
+  --cat-amber-bg: #432508;
+  --cat-amber-fg: #ffb366;
+  --cat-amber-sub: #ffd4a8;
+  --cat-rose-bg: #452033;
+  --cat-rose-fg: #ff9ecd;
+  --cat-rose-sub: #ffc9e0;
+  --cat-slate-bg: #2a2a31;
+  --cat-slate-fg: #c6c6cc;
+  --cat-slate-sub: #b8b8c0;
 
   .light {
     display: none;
