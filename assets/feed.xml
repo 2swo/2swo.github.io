@@ -19,8 +19,8 @@ permalink: /feed.xml
     href="{{ '/' | absolute_url }}"/>
   <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
   <rights> © {{ 'now' | date: '%Y' }} {{ site.social.name }} </rights>
-  <icon>https://menbosha-s3.s3.ap-northeast-2.amazonaws.com/UserImages/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA+2024-03-11+%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE+4.13.49.png</icon>
-  <logo>https://menbosha-s3.s3.ap-northeast-2.amazonaws.com/UserImages/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA+2024-03-11+%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE+4.13.49.png</logo>
+  <icon>{{ '/assets/img/favicons/favicon-32x32.png' | absolute_url }}</icon>
+  <logo>{{ '/assets/img/favicons/android-chrome-512x512.png' | absolute_url }}</logo>
 
 {% for post in site.posts limit: 5 %}
   {% assign post_absolute_url = post.url | absolute_url %}
