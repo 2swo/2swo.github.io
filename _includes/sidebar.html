@@ -2,14 +2,18 @@
 
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
   <header class="profile-wrapper">
+    {%- comment -%}
+      avatar 가 비어 있으면 링크 껍데기까지 통째로 빼야 한다.
+      안 그러면 #avatar 의 box-shadow 링만 남아 빈 원이 보인다.
+    {%- endcomment -%}
+    {%- if site.avatar != empty and site.avatar -%}
     <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
-      {%- if site.avatar != empty and site.avatar -%}
-        {%- capture avatar_url -%}
-          {% include img-url.html src=site.avatar %}
-        {%- endcapture -%}
-        <img src="{{- avatar_url -}}" width="112" height="112" alt="avatar" onerror="this.style.display='none'">
-      {%- endif -%}
+      {%- capture avatar_url -%}
+        {% include img-url.html src=site.avatar %}
+      {%- endcapture -%}
+      <img src="{{- avatar_url -}}" width="112" height="112" alt="avatar" onerror="this.style.display='none'">
     </a>
+    {%- endif -%}
 
     <h1 class="site-title">
       <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
