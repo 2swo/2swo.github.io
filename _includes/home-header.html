@@ -1,0 +1,44 @@
+{% comment %}
+  홈 목록 위에 붙는 머리글. 첫 페이지에서만 그린다.
+  문구와 추천 글은 _data/home_featured.yml, 칩의 색과 순서는 _data/cat_style.yml.
+  제목은 글에서 직접 읽으므로 글 제목을 고쳐도 데이터 파일은 안 건드려도 된다.
+{% endcomment %}
+{%- assign f = site.data.home_featured -%}
+
+<section id="home-header">
+  {%- if f.intro %}
+  <p class="home-intro">{{ f.intro | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+  {%- endif %}
+
+  {%- if f.posts and f.posts.size > 0 %}
+  <div class="home-start">
+    <span class="home-start__label">{{ f.start_label | default: '처음이라면' }}</span>
+    <ul class="home-start__list">
+      {%- for item in f.posts -%}
+        {%- assign p = site.posts | where: 'slug', item.slug | first -%}
+        {%- if p %}
+      <li>
+        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {%- if item.why %}<span class="home-start__why">{{ item.why }}</span>{% endif -%}
+      </li>
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+
+  <nav class="home-cats" aria-label="카테고리별 글">
+    {%- for pair in site.data.cat_style -%}
+      {%- assign name = pair[0] -%}
+      {%- unless name == 'default' -%}
+        {%- assign group = site.categories[name] -%}
+        {%- if group and group.size > 0 -%}
+          {%- capture url %}/categories/{{ name | slugify | url_encode }}/{% endcapture -%}
+      <a class="home-cat home-cat--{{ pair[1].color }}" href="{{ url | relative_url }}">
+        {{ name }}<span class="home-cat__n">{{ group.size }}</span>
+      </a>
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor %}
+  </nav>
+</section>

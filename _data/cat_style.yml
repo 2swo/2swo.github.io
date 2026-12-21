@@ -1,4 +1,5 @@
-# 홈 목록 카테고리 썸네일 블록의 약자와 색.
+# 홈 목록 카테고리 썸네일 블록과 홈 상단 칩이 함께 쓰는 표.
+# 여기 순서가 홈 상단 칩의 순서가 됩니다.
 # 여기에 없는 카테고리는 아래 default 를 따릅니다.
 # color 값은 assets/css/jekyll-theme-chirpy.scss 의 .cat-thumb--<color> 와 짝입니다.
 Infra:
@@ -7,15 +8,15 @@ Infra:
 Backend:
   abbr: BE
   color: green
-Frontend:
-  abbr: FE
-  color: violet
 Architecture:
   abbr: ARC
   color: amber
 Release:
   abbr: REL
   color: rose
+Frontend:
+  abbr: FE
+  color: violet
 default:
   abbr: DEV
   color: slate

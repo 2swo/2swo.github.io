@@ -1,0 +1,13 @@
+# 홈 상단 헤더에 들어가는 내용.
+# posts 의 slug 는 _posts 파일명에서 날짜를 뺀 부분입니다.
+# 제목은 글에서 직접 읽어오므로 제목을 고쳐도 여기는 안 건드려도 됩니다.
+intro: >-
+  백엔드와 인프라를 다룹니다. 개념 정리보다 **실제로 부딪힌 문제와 그 해결 과정**을 남깁니다.
+start_label: 처음이라면
+posts:
+  - slug: jasper-report-oom-five-causes
+    why: 되돌린 수정까지 포함한 하루
+  - slug: letsencrypt-acme-dns-auto-renew
+    why: 포트 80 없이 HTTPS 붙이기
+  - slug: splitting-two-lookalike-domains
+    why: 닮았다고 묶었다가 쪼갠 기록

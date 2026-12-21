@@ -147,3 +147,136 @@
     margin-left: 1.25rem;
   }
 }
+
+/* ==========================================================================
+   홈 머리글 — 한 줄 소개 · 추천 글 · 카테고리 칩
+   첫 페이지에서만 그려진다(_layouts/home.html).
+   칩 색은 카테고리 썸네일과 같은 변수를 쓴다.
+   ========================================================================== */
+
+#home-header {
+  margin-top: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--main-border-color);
+
+  .home-intro {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.02rem;
+    line-height: 1.7;
+
+    strong {
+      color: var(--heading-color);
+    }
+  }
+
+  .home-start {
+    margin-top: 1.1rem;
+
+    &__label {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted-color);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    &__list {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+
+      li {
+        padding: 0.18rem 0;
+        line-height: 1.5;
+      }
+
+      a {
+        font-size: 0.95rem;
+      }
+    }
+
+    &__why {
+      color: var(--text-muted-color);
+      font-size: 0.86rem;
+
+      &::before {
+        content: ' — ';
+      }
+    }
+  }
+
+  .home-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.2rem;
+  }
+
+  .home-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--cat-bg);
+    color: var(--cat-fg);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: none;
+      filter: brightness(1.12);
+    }
+
+    &__n {
+      color: var(--cat-sub);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &--cyan {
+      --cat-bg: var(--cat-cyan-bg);
+      --cat-fg: var(--cat-cyan-fg);
+      --cat-sub: var(--cat-cyan-sub);
+    }
+
+    &--green {
+      --cat-bg: var(--cat-green-bg);
+      --cat-fg: var(--cat-green-fg);
+      --cat-sub: var(--cat-green-sub);
+    }
+
+    &--amber {
+      --cat-bg: var(--cat-amber-bg);
+      --cat-fg: var(--cat-amber-fg);
+      --cat-sub: var(--cat-amber-sub);
+    }
+
+    &--rose {
+      --cat-bg: var(--cat-rose-bg);
+      --cat-fg: var(--cat-rose-fg);
+      --cat-sub: var(--cat-rose-sub);
+    }
+
+    &--violet {
+      --cat-bg: var(--cat-violet-bg);
+      --cat-fg: var(--cat-violet-fg);
+      --cat-sub: var(--cat-violet-sub);
+    }
+
+    &--slate {
+      --cat-bg: var(--cat-slate-bg);
+      --cat-fg: var(--cat-slate-fg);
+      --cat-sub: var(--cat-slate-sub);
+    }
+  }
+}
+
+/* 머리글이 있으면 목록 위 여백을 줄인다 */
+#home-header + #post-list {
+  margin-top: 1.5rem;
+}
