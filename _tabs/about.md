@@ -53,6 +53,7 @@ order: 4
 | 영역 | 사용하는 기술 |
 |---|---|
 | **Backend** | Java 17, Spring Boot 3, MyBatis, Spring Security(JWT), MySQL |
+| **Backend (Node)** | NestJS, TypeScript, TypeORM, Swagger |
 | **Frontend** | React 19, TypeScript, Vite, TanStack Query, AG Grid, Tailwind CSS |
 | **Infra / DevOps** | Docker, Docker Compose, Nginx, GitLab CI, GitHub Actions, AWS(EC2 · S3 · Route 53) |
 | **Mobile** | Capacitor (Android / iOS 웹뷰 패키징) |
